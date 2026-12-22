@@ -9,7 +9,7 @@ rm -rf dist; mkdir -p dist
 case "$(uname)" in
 Darwin)
 	for a in arm64:arm64 amd64:x86_64; do
-		CGO_ENABLED=1 GOARCH=${a%:*} MACOSX_DEPLOYMENT_TARGET=13.0 CC="clang -arch ${a#*:}" go build -trimpath -ldflags "$LD" -o "build/ovoz-${a%:*}" ./cmd/ovoz
+		CGO_ENABLED=1 GOARCH=${a%:*} MACOSX_DEPLOYMENT_TARGET=13.3 CC="clang -arch ${a#*:}" go build -trimpath -ldflags "$LD" -o "build/ovoz-${a%:*}" ./cmd/ovoz
 	done
 	APP="build/dmg/Ovoz yordamchisi.app"
 	rm -rf build/dmg build/icon.iconset; mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" build/icon.iconset

@@ -104,7 +104,8 @@ Windows va macOS pullik sertifikat bilan imzolanmagan har qanday dastur haqida o
 ## Bilib qo'ying
 
 - Nutqni tanish o'zbek tili uchun mo'ljallangan. 100 ta sinov yozuvida so'zlarning 10,6 foizi xato chiqqan, jonli nutqda ko'proq bo'lishi mumkin. Ko'p xatolarni AI kontekstdan tuzatadi, lekin ism va raqamlarni tekshiring.
-- Kerak: 2 GB bo'sh xotira, 1 GB disk. Windows va Linux uchun 64-bitli Intel yoki AMD protsessor (taxminan 2014-yildan yangi). Eski kompyuterda matnga aylantirish sekinroq bo'ladi.
+- Kerak: 2 GB bo'sh xotira, 1 GB disk. macOS uchun 13.3 yoki yangisi, Windows va Linux uchun 64-bitli Intel yoki AMD protsessor (taxminan 2014-yildan yangi).
+- Matnga aylantirish Apple M seriyali Mac'da bir necha soniya oladi. Oddiy Windows yoki Linux kompyuterda gapirgan vaqtingizdan ham uzoqroq ketishi mumkin.
 - Bitta yozuv 15 daqiqagacha.
 
 ## O'chirish

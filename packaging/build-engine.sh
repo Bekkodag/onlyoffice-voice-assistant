@@ -14,7 +14,7 @@ build() { # papka, qo'shimcha sozlamalar
 case "$(uname)" in
 Darwin)
 	for arch in arm64 x86_64; do
-		build "build/engine-$arch" -DCMAKE_OSX_ARCHITECTURES=$arch -DCMAKE_OSX_DEPLOYMENT_TARGET=13.0 -DGGML_METAL_EMBED_LIBRARY=ON
+		build "build/engine-$arch" -DCMAKE_OSX_ARCHITECTURES=$arch -DCMAKE_OSX_DEPLOYMENT_TARGET=13.3 -DGGML_METAL_EMBED_LIBRARY=ON
 	done
 	lipo -create build/engine-{arm64,x86_64}/bin/whisper-server -output "$OUT/ovoz-engine" ;;
 Linux)

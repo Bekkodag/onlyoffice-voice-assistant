@@ -9,7 +9,7 @@ Explain a task out loud in Uzbek. AI analyses what you said and writes it into y
 Install [ONLYOFFICE Desktop Editors](https://www.onlyoffice.com/download-desktop.aspx) and open it once first.
 
 - **Windows:** run [the installer](https://github.com/Bekkodag/onlyoffice-voice-assistant/releases/latest/download/ovozli-yordamchi-windows-setup.exe). If SmartScreen appears, choose **More info → Run anyway**.
-- **macOS 13+:** open [the DMG](https://github.com/Bekkodag/onlyoffice-voice-assistant/releases/latest/download/ovozli-yordamchi-macos.dmg), drag the app to Applications and open it. If macOS blocks it, use **System Settings → Privacy & Security → Open Anyway**. Allow the microphone.
+- **macOS 13.3+:** open [the DMG](https://github.com/Bekkodag/onlyoffice-voice-assistant/releases/latest/download/ovozli-yordamchi-macos.dmg), drag the app to Applications and open it. If macOS blocks it, use **System Settings → Privacy & Security → Open Anyway**. Allow the microphone.
 - **Ubuntu 22.04+, Debian 12+:** install [the .deb](https://github.com/Bekkodag/onlyoffice-voice-assistant/releases/latest/download/ovozli-yordamchi-linux-amd64.deb). Elsewhere, unpack [the archive](https://github.com/Bekkodag/onlyoffice-voice-assistant/releases/latest/download/ovozli-yordamchi-linux-amd64.tar.gz) and run `install.sh`.
 
 The builds are not signed with a paid certificate, which is why the system warns you.

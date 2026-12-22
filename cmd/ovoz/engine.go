@@ -181,7 +181,7 @@ func (e *Engine) serve(model string) error {
 	port := l.Addr().(*net.TCPAddr).Port
 	l.Close()
 
-	threads := max(2, min(8, runtime.NumCPU()/2))
+	threads := max(2, min(8, runtime.NumCPU()-1))
 	cmd := exec.Command(bin, "-m", model, "-l", "uz", "-t", strconv.Itoa(threads), "--host", "127.0.0.1", "--port", strconv.Itoa(port))
 	prepareChild(cmd)
 	var log tail
