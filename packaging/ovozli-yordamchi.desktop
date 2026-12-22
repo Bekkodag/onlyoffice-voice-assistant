@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Ovoz yordamchisi
+Comment=ONLYOFFICE uchun ovozli yordamchi
+Exec=/opt/ovozli-yordamchi/ovozli-yordamchi
+Icon=ovozli-yordamchi
+Terminal=false
+Categories=Office;

@@ -1,13 +1,13 @@
 {
   "name": "onlyoffice-voice-assistant",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "ONLYOFFICE plugin: explain a task by voice (Uzbek) and let your own LLM write it into the document",
   "license": "AGPL-3.0-only",
   "scripts": {
     "test": "node tests/core.test.js",
     "test:panel": "node tests/panel.test.js",
-    "build": "bash tools/build.sh"
+    "build": "bash packaging/build-engine.sh build/bin && bash packaging/package.sh"
   },
   "repository": { "type": "git", "url": "https://github.com/Bekkodag/onlyoffice-voice-assistant.git" }
 }

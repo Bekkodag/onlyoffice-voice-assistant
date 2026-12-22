@@ -7,11 +7,17 @@
 	<script src="vendor/plugins-ui.js"></script>
 	<link rel="stylesheet" href="vendor/plugins.css">
 	<link rel="stylesheet" href="styles/app.css">
+	<script src="scripts/pairing.js"></script>
 	<script src="scripts/core.js"></script>
 	<script src="scripts/app.js"></script>
 </head>
 <body>
 <main id="main">
+	<section id="setup" class="notice" role="status" hidden>
+		<b id="setupTitle"></b>
+		<p id="setupText"></p>
+		<div class="meter" id="setupMeter" hidden><i id="setupBar"></i></div>
+	</section>
 	<div class="rec">
 		<button id="btnRec" class="mic" aria-label="Yozishni boshlash">
 			<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect class="fillable" x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
@@ -22,6 +28,11 @@
 		</div>
 		<button id="btnCancel" class="btn-text-default" hidden>Bekor</button>
 	</div>
+	<ol id="steps" class="steps" aria-live="polite" hidden></ol>
+	<details id="thoughtBox" class="thought" hidden>
+		<summary>Model nimani o'ylayapti</summary>
+		<div id="thought"></div>
+	</details>
 	<p id="error" class="error" role="alert" hidden></p>
 
 	<label class="lbl" for="transcript">Aytganlaringiz</label>
@@ -45,15 +56,17 @@
 </main>
 
 <main id="settings" hidden>
-	<h3>Ovoz yordamchisi</h3>
-	<p class="hint">Mac menyu satridagi mikrofon belgisini bosing, «Ulanish kodini nusxalash»ni tanlang va shu yerga qo'ying.</p>
-	<label class="lbl" for="helperToken">Ulanish kodi</label>
-	<input id="helperToken" class="form-control" type="password" autocomplete="off">
 	<h3>AI model</h3>
+	<label class="lbl" for="service">Xizmat</label>
+	<select id="service" class="form-control"></select>
+	<p id="serviceHint" class="hint"></p>
 	<label class="lbl" for="baseUrl">Manzil (Base URL)</label>
-	<input id="baseUrl" placeholder="https://server/v1" class="form-control" type="text" spellcheck="false">
-	<label class="lbl" for="apiKey">API token</label>
-	<input id="apiKey" class="form-control" type="password" autocomplete="off">
+	<input id="baseUrl" class="form-control" type="text" spellcheck="false" placeholder="https://server/v1">
+	<div id="keyBox">
+		<label class="lbl" for="apiKey">API token</label>
+		<input id="apiKey" class="form-control" type="password" autocomplete="off">
+	</div>
+	<p class="hint">Manzil va tokenni kiritib, «Saqlash va tekshirish»ni bosing: modellar ro'yxati o'zi chiqadi.</p>
 	<label class="lbl" for="model">Matn yozadigan model</label>
 	<select id="model" class="form-control"></select>
 	<label class="lbl" for="sttModel">Nutqni matnga aylantirish (STT)</label>
@@ -64,12 +77,17 @@
 		<label class="lbl" for="ttsVoice">Ovoz nomi (server talab qilsa)</label>
 		<input id="ttsVoice" class="form-control" type="text" spellcheck="false">
 	</div>
+	<h3>Umumiy</h3>
+	<label class="check"><input type="checkbox" id="autostart"> «Ovoz yordamchisi» kompyuter yonganda o'zi ochilsin</label>
 	<label class="check"><input type="checkbox" id="autoWrite"> Gapirib bo'lishim bilan tahlilni o'zi boshlasin</label>
+	<div id="tokenBox" hidden>
+		<label class="lbl" for="helperToken">Ulanish kodi</label>
+		<input id="helperToken" class="form-control" type="password" autocomplete="off">
+	</div>
 	<div class="row">
 		<button id="btnSave" class="btn-text-default primary">Saqlash va tekshirish</button>
 		<button id="btnBack" class="btn-text-default">Orqaga</button>
 	</div>
-	<p id="checkHelper" class="hint" role="status"></p>
 	<p id="checkModel" class="hint" role="status"></p>
 	<p id="checkSpeech" class="hint" role="status"></p>
 </main>

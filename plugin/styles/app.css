@@ -34,3 +34,19 @@ textarea.form-control { height: 120px; resize: vertical; padding: 6px; line-heig
 .result h1, .result h2, .result h3 { font-size: 13px; margin: 10px 0 4px; }
 .result ul, .result ol { padding-left: 18px; }
 .link { background: none; border: 0; padding: 0; margin-top: 16px; color: inherit; text-decoration: underline; cursor: pointer; font: inherit; }
+.notice { margin: 0 0 12px; padding: 10px; border: 1px solid #0b6e8a; border-radius: 3px; }
+.notice p { margin: 4px 0 0; }
+.notice .meter i { background: #0b6e8a; }
+.steps { list-style: none; margin: 14px 0 0; padding: 0; }
+.steps li { display: grid; grid-template-columns: 16px 1fr auto; gap: 8px; align-items: center; padding: 3px 0; }
+.steps .time { font-variant-numeric: tabular-nums; opacity: .75; }
+.steps .wait { opacity: .55; }
+.steps .active { font-weight: 600; }
+.steps i { width: 14px; height: 14px; display: block; text-align: center; font: 700 13px/14px sans-serif; }
+.steps .wait i { border: 2px solid rgba(128,128,128,.5); border-radius: 50%; width: 10px; height: 10px; margin: 2px; }
+.steps .active i { border: 2px solid rgba(128,128,128,.35); border-top-color: #1791b5; border-radius: 50%; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .steps .active i { animation-duration: 3s; } }
+.thought { margin-top: 6px; }
+.thought summary { cursor: pointer; }
+.thought div { max-height: 110px; overflow: auto; margin-top: 4px; padding: 6px 8px; border-left: 2px solid rgba(128,128,128,.5); white-space: pre-wrap; overflow-wrap: anywhere; opacity: .85; }
