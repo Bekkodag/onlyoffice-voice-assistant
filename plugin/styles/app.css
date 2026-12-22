@@ -1,0 +1,36 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; }
+body { overflow-y: auto; font-size: 12px; line-height: 1.45; }
+main { padding: 12px; }
+h3 { font-size: 13px; margin: 14px 0 4px; }
+h3:first-child { margin-top: 0; }
+.lbl { display: block; margin: 12px 0 4px; font-weight: 600; }
+.hint { margin: 4px 0; opacity: .8; }
+.form-control { width: 100%; }
+textarea.form-control { height: 120px; resize: vertical; padding: 6px; line-height: 1.45; }
+.check { display: flex; gap: 6px; align-items: flex-start; margin: 10px 0; }
+.check input { margin: 2px 0 0; flex: none; }
+.rec { display: flex; align-items: center; gap: 10px; }
+.recinfo { flex: 1; min-width: 0; }
+.mic { flex: none; width: 52px; height: 52px; border-radius: 50%; border: 0; background: #0b6e8a; color: #fff; cursor: pointer; display: grid; place-items: center; }
+.mic:hover { background: #095a71; }
+.mic:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.mic.on { background: #c22f2f; }
+.mic.on .fillable { fill: currentColor; }
+.mic:disabled { opacity: .5; cursor: default; }
+.meter { height: 4px; margin-top: 6px; border-radius: 2px; background: rgba(128,128,128,.25); overflow: hidden; }
+.meter i { display: block; height: 100%; width: 0; background: #c22f2f; transition: width .15s linear; }
+.wide { width: 100%; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.btn-text-default { width: auto; height: auto; min-height: 26px; padding: 3px 12px; }
+.btn-text-default.wide { width: 100%; }
+.btn-text-default.primary { background: #0b6e8a; border-color: #0b6e8a; color: #fff; }
+.btn-text-default.primary:hover:not(:disabled) { background: #095a71; }
+.error { margin: 10px 0 0; padding: 8px; border: 1px solid #c22f2f; border-radius: 3px; }
+.result { padding: 8px; border: 1px solid rgba(128,128,128,.4); border-radius: 3px; max-height: 340px; overflow: auto; overflow-wrap: anywhere; user-select: text; }
+.result > :first-child { margin-top: 0; }
+.result > :last-child { margin-bottom: 0; }
+.result h1, .result h2, .result h3 { font-size: 13px; margin: 10px 0 4px; }
+.result ul, .result ol { padding-left: 18px; }
+.link { background: none; border: 0; padding: 0; margin-top: 16px; color: inherit; text-decoration: underline; cursor: pointer; font: inherit; }

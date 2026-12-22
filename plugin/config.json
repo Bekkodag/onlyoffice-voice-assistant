@@ -1,0 +1,21 @@
+{
+	"name": "Ovozli yordamchi",
+	"nameLocale": { "en": "Voice Assistant", "ru": "Голосовой помощник", "uz": "Ovozli yordamchi" },
+	"guid": "asc.{8F3C2A61-6E0D-4B7A-9C55-2D41B0E7A913}",
+	"version": "0.2.0",
+	"minVersion": "8.2.0",
+	"offered": "Bekzod (Bekkodag)",
+	"variations": [
+		{
+			"description": "Masalani ovoz bilan tushuntiring: AI gaplaringizni tahlil qilib, hujjat uchun matn yozib beradi.",
+			"url": "index.html",
+			"icons": "resources/%theme-type%(light|dark)/icon%scale%(default).%extension%(png)",
+			"isViewer": false,
+			"EditorsSupport": ["word", "cell", "slide"],
+			"type": "panel",
+			"initDataType": "none",
+			"initData": "",
+			"buttons": []
+		}
+	]
+}

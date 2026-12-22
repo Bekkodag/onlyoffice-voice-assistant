@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+	<meta charset="UTF-8" />
+	<title>Ovozli yordamchi</title>
+	<script src="vendor/plugins.js"></script>
+	<script src="vendor/plugins-ui.js"></script>
+	<link rel="stylesheet" href="vendor/plugins.css">
+	<link rel="stylesheet" href="styles/app.css">
+	<script src="scripts/core.js"></script>
+	<script src="scripts/app.js"></script>
+</head>
+<body>
+<main id="main">
+	<div class="rec">
+		<button id="btnRec" class="mic" aria-label="Yozishni boshlash">
+			<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect class="fillable" x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+		</button>
+		<div class="recinfo">
+			<div id="recText" role="status">Bosing va masalani tushuntiring</div>
+			<div class="meter" aria-hidden="true"><i id="level"></i></div>
+		</div>
+		<button id="btnCancel" class="btn-text-default" hidden>Bekor</button>
+	</div>
+	<p id="error" class="error" role="alert" hidden></p>
+
+	<label class="lbl" for="transcript">Aytganlaringiz</label>
+	<textarea id="transcript" class="form-control" spellcheck="false" placeholder="Ovozdan olingan matn shu yerda chiqadi. Xato bo'lsa, tuzating yoki o'zingiz yozing."></textarea>
+
+	<label class="lbl" for="mode">Nima yozilsin</label>
+	<select id="mode" class="form-control"></select>
+	<label class="check"><input type="checkbox" id="useSelection"> Hujjatda belgilangan matnni ham hisobga olish</label>
+	<button id="btnWrite" class="btn-text-default primary wide">Tahlil qilib yozish</button>
+
+	<section id="resultBox" hidden>
+		<div class="lbl">Natija</div>
+		<div id="result" class="result"></div>
+		<div class="row">
+			<button id="btnInsert" class="btn-text-default primary">Hujjatga qo'yish</button>
+			<button id="btnCopy" class="btn-text-default">Nusxa olish</button>
+			<button id="btnSpeak" class="btn-text-default" hidden>Tinglash</button>
+		</div>
+	</section>
+	<button id="btnSettings" class="link">Sozlamalar</button>
+</main>
+
+<main id="settings" hidden>
+	<h3>Ovoz yordamchisi</h3>
+	<p class="hint">Mac menyu satridagi mikrofon belgisini bosing, «Ulanish kodini nusxalash»ni tanlang va shu yerga qo'ying.</p>
+	<label class="lbl" for="helperToken">Ulanish kodi</label>
+	<input id="helperToken" class="form-control" type="password" autocomplete="off">
+	<h3>AI model</h3>
+	<label class="lbl" for="baseUrl">Manzil (Base URL)</label>
+	<input id="baseUrl" placeholder="https://server/v1" class="form-control" type="text" spellcheck="false">
+	<label class="lbl" for="apiKey">API token</label>
+	<input id="apiKey" class="form-control" type="password" autocomplete="off">
+	<label class="lbl" for="model">Matn yozadigan model</label>
+	<select id="model" class="form-control"></select>
+	<label class="lbl" for="sttModel">Nutqni matnga aylantirish (STT)</label>
+	<select id="sttModel" class="form-control"></select>
+	<label class="lbl" for="ttsModel">Natijani ovozda o'qish (TTS)</label>
+	<select id="ttsModel" class="form-control"></select>
+	<div id="voiceBox" hidden>
+		<label class="lbl" for="ttsVoice">Ovoz nomi (server talab qilsa)</label>
+		<input id="ttsVoice" class="form-control" type="text" spellcheck="false">
+	</div>
+	<label class="check"><input type="checkbox" id="autoWrite"> Gapirib bo'lishim bilan tahlilni o'zi boshlasin</label>
+	<div class="row">
+		<button id="btnSave" class="btn-text-default primary">Saqlash va tekshirish</button>
+		<button id="btnBack" class="btn-text-default">Orqaga</button>
+	</div>
+	<p id="checkHelper" class="hint" role="status"></p>
+	<p id="checkModel" class="hint" role="status"></p>
+	<p id="checkSpeech" class="hint" role="status"></p>
+</main>
+</body>
+</html>
