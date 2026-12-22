@@ -37,12 +37,17 @@ jobs:
       - uses: actions/setup-go@v5
         with: { go-version-file: go.mod }
       - id: engine
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: build/bin
           key: engine-${{ matrix.os }}-${{ hashFiles('packaging/build-engine.sh') }}
       - if: steps.engine.outputs.cache-hit != 'true'
         run: bash packaging/build-engine.sh build/bin
+      - if: steps.engine.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: build/bin
+          key: ${{ steps.engine.outputs.cache-primary-key }}
       - name: Nutq modeli
         run: |
           curl -fsSL --retry 3 -o "$RUNNER_TEMP/model.bin" "$MODEL_URL"
@@ -50,7 +55,7 @@ jobs:
       - run: go vet ./...
       - name: Testlar (haqiqiy nutq modeli bilan)
         run: |
-          export OVOZ_ENGINE="$PWD/build/bin/ovoz-engine"; [ "$RUNNER_OS" != Windows ] || OVOZ_ENGINE="$(cygpath -w "$OVOZ_ENGINE").exe"
+          export OVOZ_ENGINE="$PWD/build/bin/ovoz-engine"; [ "$RUNNER_OS" != Windows ] || OVOZ_ENGINE="$(cygpath -w "$OVOZ_ENGINE.exe")"
           go test -v -count=1 ./cmd/ovoz
       - if: runner.os == 'Windows'
         run: test -x "/c/Program Files (x86)/Inno Setup 6/ISCC.exe" || choco install innosetup -y --no-progress
