@@ -1,29 +1,28 @@
 # Voice Assistant for ONLYOFFICE
 
-Explain a task out loud in Uzbek. The plugin turns your speech into text, the AI model you choose analyses it and writes it up, and you insert the result into the document.
+Explain a task out loud in Uzbek. AI analyses what you said and writes it into your ONLYOFFICE document. Works on Windows, macOS and Linux. The interface is in Uzbek.
 
 [O'zbekcha](README.md)
 
-> **Early version (0.2.0).** ONLYOFFICE Desktop on macOS only. The interface is in Uzbek.
-
-The macOS build of ONLYOFFICE Desktop cannot use the microphone, so there are two parts: a menu bar app (`helper/`) that records and transcribes locally with [whisper.cpp](https://github.com/ggml-org/whisper.cpp) and the Uzbek [rubaiSTT v2](https://huggingface.co/islomov/rubaistt_v2_medium) model, and an ONLYOFFICE panel (`plugin/`) that sends the text to any OpenAI-compatible model.
-
 ## Install
 
-You need macOS 13+, ONLYOFFICE Desktop Editors 8.2+, [Homebrew](https://brew.sh) and Xcode Command Line Tools.
+Install [ONLYOFFICE Desktop Editors](https://www.onlyoffice.com/download-desktop.aspx) and open it once first.
 
-```bash
-git clone https://github.com/Bekkodag/onlyoffice-voice-assistant.git
-cd onlyoffice-voice-assistant
-./tools/install-mac.sh
-```
+- **Windows:** run [the installer](https://github.com/Bekkodag/onlyoffice-voice-assistant/releases/latest/download/ovozli-yordamchi-windows-setup.exe). If SmartScreen appears, choose **More info → Run anyway**.
+- **macOS 13.3+:** open [the DMG](https://github.com/Bekkodag/onlyoffice-voice-assistant/releases/latest/download/ovozli-yordamchi-macos.dmg), drag the app to Applications and open it. If macOS blocks it, use **System Settings → Privacy & Security → Open Anyway**. Allow the microphone.
+- **Ubuntu 22.04+, Debian 12+:** install [the .deb](https://github.com/Bekkodag/onlyoffice-voice-assistant/releases/latest/download/ovozli-yordamchi-linux-amd64.deb). Elsewhere, unpack [the archive](https://github.com/Bekkodag/onlyoffice-voice-assistant/releases/latest/download/ovozli-yordamchi-linux-amd64.tar.gz) and run `install.sh`.
 
-Allow the microphone, install `dist/ovozli-yordamchi.plugin` through **Plugins → Plugin Manager → Install plugin manually**, then open the panel's settings (Sozlamalar) and enter the pairing code copied from the menu bar icon, your model's base URL and API token.
+The builds are not signed with a paid certificate, which is why the system warns you.
+
+## First use
+
+1. Restart ONLYOFFICE. The panel is already installed: **Plugins → Voice Assistant**.
+2. Wait for the 539 MB speech model to download (once).
+3. In **Sozlamalar** (Settings) pick an AI service, paste your token and press **Saqlash va tekshirish**. OpenAI, Gemini, OpenRouter, Ollama and any OpenAI-compatible server work.
+4. Press the microphone, talk, press it again. Check the result and press **Hujjatga qo'yish** to insert it.
 
 ## Privacy
 
-By default audio stays on your Mac and only text goes to your model server. If you pick a server speech-to-text model, the recording goes to that server too. The API token is stored unencrypted in ONLYOFFICE's local storage.
+Speech is transcribed on your computer and only text goes to the AI service, unless you choose a server speech-to-text model in the settings. The token is stored unencrypted in ONLYOFFICE's local storage.
 
-## License
-
-[GNU AGPL v3](LICENSE). ONLYOFFICE plugin SDK files in `plugin/vendor/` © Ascensio System SIA, AGPL v3. The speech model is not included; it is Apache-2.0.
+Developer notes (in Uzbek): [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md). License: [GNU AGPL v3](LICENSE).

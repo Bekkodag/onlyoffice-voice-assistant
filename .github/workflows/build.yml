@@ -1,0 +1,104 @@
+name: Build
+
+# Har o'zgarishda uchala tizim uchun yig'adi va sinaydi.
+# main'dagi package.json'da yangi versiya bo'lsa, reliz avtomatik chiqadi.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  MODEL_URL: https://github.com/Bekkodag/onlyoffice-voice-assistant/releases/download/model-1/ggml-rubaistt-v2-medium-q5_0.bin
+
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm test
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - run: npm run test:panel
+
+  app:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run: { shell: bash }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version-file: go.mod }
+      - id: engine
+        uses: actions/cache/restore@v4
+        with:
+          path: build/bin
+          key: engine-${{ matrix.os }}-${{ hashFiles('packaging/build-engine.sh') }}
+      - if: steps.engine.outputs.cache-hit != 'true'
+        run: bash packaging/build-engine.sh build/bin
+      - if: steps.engine.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: build/bin
+          key: ${{ steps.engine.outputs.cache-primary-key }}
+      - name: Nutq modeli
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/model.bin" "$MODEL_URL"
+          echo "OVOZ_TEST_MODEL=$RUNNER_TEMP/model.bin" >> "$GITHUB_ENV"
+      - run: go vet ./...
+      - name: Testlar (haqiqiy nutq modeli bilan)
+        run: |
+          export OVOZ_ENGINE="$PWD/build/bin/ovoz-engine"; [ "$RUNNER_OS" != Windows ] || OVOZ_ENGINE="$(cygpath -w "$OVOZ_ENGINE.exe")"
+          go test -v -count=1 ./cmd/ovoz
+      - if: runner.os == 'Windows'
+        run: test -x "/c/Program Files (x86)/Inno Setup 6/ISCC.exe" || choco install innosetup -y --no-progress
+      - run: bash packaging/package.sh
+      - name: O'rnatib sinash (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get install -y ./dist/ovozli-yordamchi-linux-amd64.deb
+          bash packaging/smoke.sh /opt/ovozli-yordamchi/ovozli-yordamchi --headless
+          tar xzf dist/ovozli-yordamchi-linux-amd64.tar.gz -C "$RUNNER_TEMP" && sh "$RUNNER_TEMP/ovozli-yordamchi/install.sh"
+          bash packaging/smoke.sh "$HOME/.local/opt/ovozli-yordamchi/ovozli-yordamchi" --headless
+      - name: O'rnatib sinash (Windows)
+        if: runner.os == 'Windows'
+        run: |
+          MSYS2_ARG_CONV_EXCL='*' ./dist/ovozli-yordamchi-windows-setup.exe /VERYSILENT /SUPPRESSMSGBOXES
+          bash packaging/smoke.sh "$LOCALAPPDATA/Programs/OvozYordamchisi/ovozli-yordamchi.exe"
+      - name: O'rnatib sinash (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          hdiutil attach -quiet dist/ovozli-yordamchi-macos.dmg
+          cp -R "/Volumes/Ovozli yordamchi/Ovoz yordamchisi.app" /Applications/
+          codesign --verify --deep --strict "/Applications/Ovoz yordamchisi.app"
+          lipo -archs "/Applications/Ovoz yordamchisi.app/Contents/MacOS/ovozli-yordamchi" "/Applications/Ovoz yordamchisi.app/Contents/MacOS/ovoz-engine" || true
+          bash packaging/smoke.sh "/Applications/Ovoz yordamchisi.app/Contents/MacOS/ovozli-yordamchi" --headless
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-${{ runner.os }}
+          path: dist/*
+
+  release:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [panel, app]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: dist, merge-multiple: true }
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V="v$(node -p "require('./package.json').version")"
+          if gh release view "$V" >/dev/null 2>&1; then echo "$V allaqachon chiqqan"; exit 0; fi
+          awk -v v="## ${V#v}" '$0==v{f=1;next} /^## /{f=0} f' CHANGELOG.md > notes.md
+          gh release create "$V" dist/* --target "$GITHUB_SHA" --latest --title "Ovozli yordamchi $V" --notes-file notes.md

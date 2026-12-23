@@ -46,7 +46,7 @@
 	}
 
 	/* SSE oqimi: bo'laklar qatorning o'rtasida uzilishi mumkin. */
-	function createStreamReader(onText) {
+	function createStreamReader(onText, onThought) {
 		var buf = "";
 		function line(l) {
 			if (l.indexOf("data:") !== 0) return;
@@ -56,8 +56,11 @@
 			try { json = JSON.parse(data); } catch (e) { return; }
 			if (json.error) throw new Error(json.error.message || "Model xato qaytardi");
 			var c = json.choices && json.choices[0];
-			var text = c && c.delta && c.delta.content;
-			if (text) onText(text);
+			var d = c && c.delta;
+			if (!d) return;
+			var thought = d.reasoning_content || d.reasoning;
+			if (thought && onThought) onThought(thought);
+			if (d.content) onText(d.content);
 		}
 		return {
 			push: function (chunk) {
@@ -75,6 +78,12 @@
 		var t = text.replace(/<think>[\s\S]*?(<\/think>|$)/g, "").trim();
 		var m = /^```(?:markdown|md)?[ \t]*\n([\s\S]*?)\n?```$/.exec(t);
 		return (m ? m[1] : t).trim();
+	}
+
+	/* Ba'zi modellar o'ylash qismini matnning o'zida, <think> ichida yuboradi. */
+	function inlineThought(text) {
+		var m = /^\s*<think>([\s\S]*?)(<\/think>|$)/.exec(text);
+		return m ? m[1] : "";
 	}
 
 	function esc(s) {
@@ -131,13 +140,25 @@
 
 	/* /models javobida model turi yo'q, shuning uchun nomidan aniqlanadi. */
 	function modelKind(id) {
-		if (/embed|rerank|bge-|moderation/i.test(id)) return "other";
+		if (/embed|rerank|bge-|moderation|image|dall-e|imagen|veo|sora|realtime|audio/i.test(id)) return "other";
 		if (/whisper|transcri|parakeet|canary|(^|[^a-z])(asr|stt)([^a-z]|$)|rubaistt/i.test(id)) return "stt";
 		if (/(^|[^a-z])tts([^a-z]|$)|kokoro|piper|xtts|orpheus|text-to-speech/i.test(id)) return "tts";
 		return "chat";
 	}
 
-	var api = { normalizeBaseUrl: normalizeBaseUrl, modelKind: modelKind, MODES: MODES, buildMessages: buildMessages, createStreamReader: createStreamReader, cleanOutput: cleanOutput, toHtml: toHtml, toPlain: toPlain, clock: clock };
+	var SERVICES = [
+		{ id: "own", name: "O'z serverim yoki boshqa xizmat", url: "", hint: "OpenAI API'ga mos istalgan server. Manzil va tokenni server egasidan oling." },
+		{ id: "openai", name: "OpenAI (ChatGPT)", url: "https://api.openai.com/v1", hint: "Token: platform.openai.com/api-keys. Pullik, hisobda mablag' bo'lishi kerak." },
+		{ id: "gemini", name: "Google Gemini", url: "https://generativelanguage.googleapis.com/v1beta/openai", hint: "Token: aistudio.google.com/apikey." },
+		{ id: "openrouter", name: "OpenRouter", url: "https://openrouter.ai/api/v1", hint: "Token: openrouter.ai/keys. Bitta token bilan ko'p modellar." },
+		{ id: "ollama", name: "Ollama (shu kompyuterda)", url: "http://localhost:11434/v1", hint: "Token kerak emas. Ollama ochiq va unda kamida bitta model bo'lishi kerak.", noKey: true }
+	];
+
+	function serviceOf(url) {
+		return SERVICES.filter(function (x) { return x.url && x.url === url; })[0] || SERVICES[0];
+	}
+
+	var api = { SERVICES: SERVICES, serviceOf: serviceOf, inlineThought: inlineThought, normalizeBaseUrl: normalizeBaseUrl, modelKind: modelKind, MODES: MODES, buildMessages: buildMessages, createStreamReader: createStreamReader, cleanOutput: cleanOutput, toHtml: toHtml, toPlain: toPlain, clock: clock };
 	if (typeof module !== "undefined" && module.exports) module.exports = api;
 	else root.OvozCore = api;
 })(this);

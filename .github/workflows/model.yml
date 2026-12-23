@@ -1,0 +1,33 @@
+name: Model
+
+# Nutq modelini tayyorlab, "model-1" reliziga joylaydi. Dastur uni birinchi ochilganda yuklab oladi.
+# Mavjud reliz hech qachon almashtirilmaydi: yangi model uchun yangi raqam oling.
+on:
+  push:
+    paths: ["packaging/prepare-model.sh"]
+
+permissions:
+  contents: write
+
+env:
+  TAG: model-1
+
+jobs:
+  model:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then echo "exists=1" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.check.outputs.exists != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          F=ggml-rubaistt-v2-medium-q5_0.bin
+          bash packaging/prepare-model.sh "$F"
+          sha256sum "$F"
+          gh release create "$TAG" "$F" --target "$GITHUB_SHA" --latest=false --title "Nutq modeli: rubaiSTT v2 (q5_0)" \
+            --notes "Dastur bu faylni o'zi yuklab oladi, qo'lda yuklash shart emas. Asl model: https://huggingface.co/islomov/rubaistt_v2_medium (muallifi islomov, litsenziyasi Apache-2.0). whisper.cpp formatiga o'tkazilgan va kichraytirilgan. SHA-256: $(sha256sum "$F" | cut -d' ' -f1)"

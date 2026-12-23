@@ -20,4 +20,12 @@ for (const [a, b] of [["https://s.uz", "https://s.uz/v1"], ["s.uz/", "https://s.
 	assert.strictEqual(C.normalizeBaseUrl(a), b);
 for (const [a, b] of [["smart", "chat"], ["fast", "chat"], ["mistral-nano", "chat"], ["whisper-large-v3", "stt"], ["stt", "stt"], ["uz-stt-v1", "stt"], ["Qwen3-ASR", "stt"], ["tts-1", "tts"], ["kokoro", "tts"], ["text-embedding-3", "other"]])
 	assert.strictEqual(C.modelKind(a), b, a);
+{
+	let text = "", thought = ""; const r = C.createStreamReader(t => text += t, t => thought += t);
+	r.push('data: {"choices":[{"delta":{"reasoning_content":"o\'yla"}}]}\ndata: {"choices":[{"delta":{"content":"javob"}}]}\n');
+	assert.deepStrictEqual([text, thought], ["javob", "o'yla"]);
+}
+assert.strictEqual(C.inlineThought("<think>a b"), "a b"); assert.strictEqual(C.inlineThought("<think>a</think>c"), "a"); assert.strictEqual(C.inlineThought("matn"), "");
+assert.strictEqual(C.serviceOf("http://localhost:11434/v1").id, "ollama"); assert.strictEqual(C.serviceOf("https://x.uz/v1").id, "own");
+assert.strictEqual(require("../package.json").version, require("../plugin/config.json").version);
 console.log("core: ok");

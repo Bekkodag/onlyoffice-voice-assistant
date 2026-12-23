@@ -2,7 +2,7 @@
 	"name": "Ovozli yordamchi",
 	"nameLocale": { "en": "Voice Assistant", "ru": "Голосовой помощник", "uz": "Ovozli yordamchi" },
 	"guid": "asc.{8F3C2A61-6E0D-4B7A-9C55-2D41B0E7A913}",
-	"version": "0.2.0",
+	"version": "0.3.0",
 	"minVersion": "8.2.0",
 	"offered": "Bekzod (Bekkodag)",
 	"variations": [
